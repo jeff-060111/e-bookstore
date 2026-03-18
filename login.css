@@ -1,0 +1,139 @@
+    /* 重置默认样式 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* 背景 */
+    .background{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg");
+        background-size: cover;/* 背景图覆盖整个容器 */
+        background-position: center;
+        filter: blur(2px); /* 轻微模糊效果，使背景不喧宾夺主 */
+        z-index: -1; /* 放在内容后面 */
+    }
+    body{
+        font-family: Arial, sans-serif;
+        height: 100vh;  
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+    }
+    /* 登陆表 */
+    .login-container{
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        margin: 40px;
+
+    }
+
+    /* 标题 */
+    h2{
+        text-align: center;
+        margin-bottom: 24px;
+        color: #333;
+        font-size: 24px;
+    }
+
+    /* 图标和输入框 */
+    .input-group{
+            position: relative;
+            margin-top: 20px;
+            margin-bottom: 20px;
+           
+
+    }
+
+    input[type="text"],
+    input[type="password"]{
+        width: 100%;
+        padding: 14px 20px 14px 48px;
+        border: 1px solid #ddd; /* 边框 */
+        border-radius: 8px; /* 圆角 */
+        font-size: 16px; /* 字体大小 */
+        transition: border-color 0.3s ease;
+        /* 边框颜色过渡动画 */
+
+    }
+
+    input:focus{
+        outline: none;
+        /* 移除默认轮廓 */
+        border-color: blue;
+    }
+
+    /* 输入框图标 */
+    .icon{
+        position: absolute;
+        color: black;
+        
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+
+    }
+
+    .option{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    .remember-me label {
+            display: flex;
+            align-items: center;
+            cursor: pointer; /* 鼠标指针 */
+            font-size: 14px;
+            color: #666;
+        }
+    .forget-password a{
+        text-decoration: none;
+        /* 移除下划线 */
+        color: #007bff;
+        font-size: 14px;
+    }
+    .forget-password a:hover{
+        text-decoration: underline;
+    }
+    .login-button{
+        width: 100%;
+        padding: 14px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease; 
+        /* 背景色过渡动画 */
+    }
+    .login-button:hover {
+            background-color: #0056b3; /* 鼠标悬停时背景色 */
+        }
+
+        .register-link{
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+        .register-link a{
+            text-decoration: none;
+            font-weight: bold;
+            color: #007bff; /* 链接颜色 */
+        }
+        .register-link a:hover{
+            text-decoration: underline;
+        }

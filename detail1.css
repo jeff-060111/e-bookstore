@@ -1,0 +1,187 @@
+        /* 重置默认样式 */
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+    }
+    /* 导航栏 */
+    .header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }    
+    .logo h1{
+        font-size: 24px;
+        color: #2c3e50;
+    }
+    .search-bar{
+        flex-grow: 1;
+        max-width: 500px;
+        margin: 0 20px;
+        position: relative;
+    }
+    .search-bar input{
+        width: 100%;
+        padding: 10px 40px 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+    .search-bar span{
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #777;
+        pointer-events: none;
+
+    }
+    .user-info{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .user-name{
+        font-weight: bold;
+        color: #333;
+    }
+    /* 用户头像 */
+    .user-avatar{
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #95a5a6;
+        overflow: hidden;
+    }
+    .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* 主体布局 */
+    .main-container{
+            display: flex;
+            flex: 1;
+    }
+    /* 侧边栏 */
+    .sidebar{
+        width: 240px;
+        background-color: #fff;
+        padding: 20px 0;
+        height: calc(100vh - 70px);
+        position: fixed;
+        top: 70px;
+        bottom: 0;
+        overflow-y: auto;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+    }
+    .menu-item{
+        /* display: block; */
+        display: flex;
+        padding: 25px 45px;
+        color: #555;
+        text-decoration: none;
+        font-size: 16px;
+        transition: all 0.3s;
+        gap: 10px;
+        align-items: center;
+        
+    }
+    .menu-item:hover{
+        background-color: #f0f2f5;
+        color: #333;
+    }
+    .menu-item.active{
+        background-color: #e7f3ff;
+        color: #3498db;
+        border-left: 3px solid #3498db;
+
+    }
+    /* 5. 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 240px;
+            padding: 40px;
+        }
+        .detail-page{
+            display: flex;
+            background-color: white;
+            gap: 60px;
+            padding: 20px;
+            border-radius: 10px;
+            margin-right: 40px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .detail-cover{
+            width: 480px;
+            height: 640px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .detail-info{
+            flex: 0.8;
+        }
+        .detail-title{
+            font-size: 32px;
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .detail-author{
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .detail-description{
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color:#34495e ;
+        }
+        .detail-description1{
+            font-size: 22px;
+            line-height: 1.8;
+            color:#34495e ;
+        }
+        .detail-price{
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        .btn{
+            padding: 12px 24px;
+            margin-right: 10px;
+            border: 1px red solid;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition:  background-color 0.3s ;
+        }
+        .btn-cart{
+            background-color: red;
+            color: white;
+        }
+        .btn-cart:hover{
+            background-color:  #ff8080;
+        }
+        .btn-buy{
+            background-color: white;
+            color: red;
+        }
+        .btn-buy:hover{
+            background-color: #ffcccc;
+        }

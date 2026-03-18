@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车</title>
+    <link rel="stylesheet" href="./books.css">
+    <link rel="stylesheet" href="./cart.css">
+</head>
+<body>
+    <header class="header">
+        <!-- 顶部导航 -->
+        <div class="logo">
+            <h1>📚BookStore</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+            <span>🔍</span>
+        </div>
+        <div class="user-info">
+            <span class="user-name">Hi,Jeff</span>
+            <div class="user-avatar">
+                <img src="https://c-ssl.duitang.com/uploads/item/201909/08/20190908102307_WSJci.jpeg" alt="User Avatar">
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <a href="books.html" class="menu-item"><i>📖</i> Books</a>
+            <a href="cart.html" class="menu-item active"><i>🛒</i> My Cart</a>
+            <a href="orders.html" class="menu-item"><i>📋</i> My Orders</a>
+            <a href="profile.html" class="menu-item"><i>👤</i> My Profile</a>
+        </aside>
+
+        <main class="main-content">
+            <div class="cart-container">
+                <h2 class="cart-header">购物车</h2>
+                <!-- 购物车商品 -->
+                 <div class="cart-item">
+                    <input type="checkbox" class="cart-item-checkbox">
+                    <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.UT9OkOS024oyKB8ClMRfmAHaKC?w=193&h=262&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2" alt="红楼梦" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3 class="cart-item-title">红楼梦</h3>
+                        <p class="cart-item-author">曹雪芹</p>
+                        <p class="cart-item-price">¥46.8</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-control">
+                            <button class="quantity-btn">-</button>
+                            <input type="number" value="1" min="1" class="quantity-input">
+                            <button class="quantity-btn">+</button>
+                        </div>
+                        <a href="#" class="delete-btn">删除</a>
+                    </div>
+                 </div>
+                 <div class="cart-footer">
+                    <div class="cart-footer-checkbox">
+                        <input type="checkbox" id="selectAll">
+                        <label for="selectAll">全选</label>
+                    </div>
+                    <div class="cart-footer-summary">
+                        总计：<span class="total-price">¥46.8</span>
+                    </div>
+                    <button class="checkout-btn">结算</button>
+                 </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<link rel="stylesheet" href="./login.css">
+<body>
+    <!-- 背景 -->
+    <div class="background"></div>
+    <!-- 登录表 -->
+    <div class="login-container">
+       <div>
+        <h2>Login</h2>
+        <!-- 用户名 -->
+        <div class="input-group">
+            <input type="text" placeholder="Username" id="username" autofocus required>
+            <span class="icon">👤</span>
+
+        </div>
+        <!-- 密码 -->
+        <div class="input-group">
+            <input type="password" placeholder="Password" id="password" required >
+            <span class="icon">🔒</span>
+        </div>
+        <!-- 选项行：记住密码，忘记密码 -->
+         <div class="option">
+            <div class="remember-me">
+                 <label>
+                    <input type="checkbox"> Remember me
+                </label>
+               
+            </div> 
+            <div class="forget-password">
+                 <a href="#">Forget password?</a>
+            </div>
+
+         </div>
+         <!-- 登录按钮 -->
+          <button class="login-button" type="submit">Login</button>
+
+          <!-- 注册账号 -->
+           <div class="register-link">
+                Don't have an accont? <a href="#">Register Now</a>
+           </div>
+
+        </div>
+    </div>
+</body>
+</html>

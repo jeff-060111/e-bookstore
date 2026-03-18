@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore</title>
+    <style>
+        /* 1. 重置默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 2. 顶部导航栏 */
+        .header {
+            
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .logo h1 {
+            font-size: 1.5em;
+            color: #2c3e50;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .search-bar span { /* 添加这部分 */
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            pointer-events: none; /* 防止图标阻挡输入框的点击 */
+}
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #95a5a6;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 3. 主体布局容器 */
+        .main-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* 4. 侧边栏 */
+        .sidebar {
+            width: 200px;
+            background-color: #fff;
+            padding: 20px 0;
+            height: calc(100vh - 70px);
+            position: fixed;
+            top: 70px;
+            bottom: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item {
+            display: block;
+            padding: 15px 25px;
+            color: #555;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-item:hover {
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .menu-item.active {
+            background-color: #e7f3ff;
+            color: #3498db;
+            border-left: 3px solid #3498db;
+        }
+
+        /* 5. 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 200px;
+            padding: 20px;
+        }
+
+        /* 6. 横幅 (推荐书) */
+        .banner-container {
+            position: relative;
+            width: 100%;
+            height: 480px; /* 调整高度以适应图片 */
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .banner-slider {
+            display: flex;
+            width: 300%; /* 假设有3张图片 */
+            animation: slide 3s infinite;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+        }
+
+        @keyframes slide {
+            0%, 33.333% { transform: translateX(0); }
+            33.334%, 66.666% { transform: translateX(-33.333%); }
+            66.667%, 100% { transform: translateX(-66.666%); }
+        }
+
+        .banner-slide {
+            width: 33.333%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-1 { background-image: url(''); }
+        .slide-2 { background-image: url('https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+        .slide-3 { background-image: url('https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+
+        /* 新增：指示器样式 */
+        .banner-indicators {
+            position: absolute;
+            bottom: 10px; /* 距离底部的距离 */
+            left: 50%;
+            transform: translateX(-50%); /* 水平居中 */
+            display: flex;
+            gap: 8px; /* 指示点之间的间距 */
+            z-index: 10; /* 确保指示器在图片上方 */
+            
+        }
+
+        .indicator1 {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5); /* 半透明白色 */
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* 平滑过渡效果 */
+            animation: highlightIndicators1 3s infinite;
+        }
+        .indicator2 {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5); /* 半透明白色 */
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* 平滑过渡效果 */
+            animation: highlightIndicators2 3s infinite;
+        }
+        .indicator3 {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5); /* 半透明白色 */
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* 平滑过渡效果 */
+            animation: highlightIndicators3 3s infinite;
+        }
+        /* 新增：定义指示器高亮的动画序列 */
+        @keyframes highlightIndicators1 {
+            0%, 33.333% { 
+                /* 第一个点高亮 */
+                background-color: white;
+            }
+            33.334%, 66.666% {
+                /* 第二个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+            66.667%, 100% {
+                /* 第三个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+        }
+        @keyframes highlightIndicators2 {
+            0%, 33.333% { 
+                /* 第一个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+            33.334%, 66.666% {
+                /* 第二个点高亮 */
+                background-color: white;
+            }
+            66.667%, 100% {
+                /* 第三个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+        }
+        @keyframes highlightIndicators3 {
+            0%, 33.333% { 
+                /* 第一个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+            33.334%, 66.666% {
+                /* 第二个点高亮 */
+                background-color: rgba(255, 255, 255, 0.5);
+            }
+            66.667%, 100% {
+                /* 第三个点高亮 */
+                background-color: white;
+            }
+        }
+        /* 7. 书籍网格 */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .book-info {
+            padding: 15px;
+        }
+
+        .book-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="logo">
+            <h1>📚 BookStore</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for books...">
+            <span>🔍</span>
+        </div>
+        <div class="user-info">
+            <span class="user-name">Hi, thunderboy</span>
+            <div class="user-avatar">
+                <img src="https://via.placeholder.com/36x36?text=TB" alt="User Avatar">
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体布局 -->
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <a href="#" class="menu-item active"><i>📖</i> Books</a>
+            <a href="#" class="menu-item"><i>🛒</i> My Cart</a>
+            <a href="#" class="menu-item"><i>📋</i> My Orders</a>
+            <a href="#" class="menu-item"><i>👤</i> My Profile</a>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 横幅 -->
+            <div class="banner-container">
+                <div class="banner-slider">
+                    <div class="banner-slide slide-1"></div>
+                    <div class="banner-slide slide-2"></div>
+                    <div class="banner-slide slide-3"></div>
+                </div>
+                <!-- 新增：指示器 -->
+                <div class="banner-indicators">
+                    <span class="indicator1" data-index="0"></span>
+                    <span class="indicator2" data-index="1"></span>
+                    <span class="indicator3" data-index="2"></span>
+                </div>
+            </div>
+
+            <!-- 书籍网格 -->
+            <div class="book-grid">
+            <a href="detail1.html">
+                <div class="book-card" >
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">Java核心技术卷I</h3>
+                        <p class="book-price">¥95.2</p>
+                    </div>
+                </div>
+            </a>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">深入理解计算机系统</h3>
+                        <p class="book-price">¥136.9</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">Effective C++</h3>
+                        <p class="book-price">¥51.3</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">小王子</h3>
+                        <p class="book-price">¥8.89</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">Java编程思想</h3>
+                        <p class="book-price">¥88.00</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">三体</h3>
+                        <p class="book-price">¥56.00</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">黑镜</h3>
+                        <p class="book-price">¥45.00</p>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <img src="https://images.pexels.com/photos/1050911/pexels-photo-1050911.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Book Cover" class="book-cover">
+                    <div class="book-info">
+                        <h3 class="book-title">流浪地球</h3>
+                        <p class="book-price">¥38.00</p>
+                    </div>
+                </div>
+            </div>
+       </main>
+    </div>
+</script>
+</body>
+</html>
