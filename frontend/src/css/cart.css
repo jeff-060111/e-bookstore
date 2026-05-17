@@ -1,0 +1,88 @@
+.cart-page-container {
+
+    padding: 24px;
+    padding-left: 210px;
+    background-color: #f0f2f5; /* 浅灰背景 */
+    min-height: calc(100vh - 70px);
+}
+
+.cart-list-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* 每一行商品的容器 */
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item-row:last-child {
+    border-bottom: none;
+}
+
+/* 各列宽度分配 */
+.cart-item-checkbox-col {
+    width: 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.cart-item-image-col {
+    width: 15%;
+}
+
+.cart-item-image-col img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.cart-item-info-col {
+    width: 30%;
+    padding-left: 16px;
+}
+
+.cart-item-price-col {
+    width: 10%;
+    text-align: center;
+}
+
+.cart-item-quantity-col {
+    width: 15%;
+    display: flex;
+    justify-content: center;
+}
+
+.cart-item-subtotal-col {
+    width: 15%;
+    text-align: center;
+}
+
+.cart-item-action-col {
+    width: 10%;
+    text-align: center;
+}
+
+/* 底部结算栏 */
+.cart-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,84 @@
+
+    /* 5. 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 200px;
+            padding: 20px;
+            padding-top: 40px;
+           
+        }
+        .detail-breadcrumb{
+            margin-bottom: 16px;
+        }
+        .detail-page{
+            display: flex;
+            background-color: white;
+            gap: 40px;
+            /* padding: 20px; */
+            border-radius: 10px;
+            margin-right: 40px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .detail-cover{
+            width: 100%;
+            height: auto;
+            /* object-fit: contain; */
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1)
+        }
+        .detail-info{
+            flex: 1;
+            max-width: 800px;
+            
+        }
+        .detail-title{
+            font-size: 32px;
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .detail-author{
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .detail-description{
+            font-size: 18px;
+            line-height: 1.8;
+            /* margin-bottom: 20px; */
+            color:#34495e ;
+        }
+        /* .detail-description1{
+            font-size: 22px;
+            line-height: 1.8;
+            color:#34495e ;
+        } */
+        .detail-price{
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 16px;
+        }
+        .btn{
+            padding: 12px 24px;
+            margin-right: 10px;
+            border: 1px red solid;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition:  background-color 0.3s ;
+        }
+        .btn-cart{
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+        /* .btn-cart:hover{
+            background-color:  #ff8080;
+        } */
+        /* .btn-buy{
+            background-color: white;
+            color: red;
+        }
+        .btn-buy:hover{
+            background-color: #ffcccc;
+        } */

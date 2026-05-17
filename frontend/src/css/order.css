@@ -1,0 +1,63 @@
+.orders-page-container {
+    padding: 24px;
+    padding-left: 210px;
+    background-color: #f0f2f5;
+    min-height: calc(100vh - 70px);
+}
+
+.order-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* 每一行商品的布局 */
+.order-item-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.order-item-img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 16px;
+    border: 1px solid #eee;
+}
+
+.order-item-details {
+    flex: 1; /* 占据剩余空间 */
+}
+
+.order-item-meta {
+    text-align: right;
+    min-width: 120px;
+}
+
+/* 底部操作栏 */
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* 响应式适配：手机端堆叠 */
+@media (max-width: 576px) {
+    .order-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .footer-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
