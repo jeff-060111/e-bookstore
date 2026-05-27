@@ -1,14 +1,19 @@
 package com.example.bookstore_backend.entity;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Table;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Table("orders")  // 对应数据库表名
+@Entity
+@Table(name = "orders")
 public class Order {
-    
-    @Id  // 标记主键
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
     private String orderNumber;

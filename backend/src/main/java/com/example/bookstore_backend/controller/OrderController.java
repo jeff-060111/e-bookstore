@@ -1,7 +1,7 @@
 package com.example.bookstore_backend.controller;
 
+import com.example.bookstore_backend.dto.UserDTO;
 import com.example.bookstore_backend.entity.Order;
-import com.example.bookstore_backend.entity.User;
 import com.example.bookstore_backend.service.OrderService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +21,11 @@ public class OrderController {
     
     // 获取当前登录用户ID的辅助方法
     private Long getCurrentUserId(HttpServletRequest request) {
-        User user = (User) request.getSession().getAttribute("user");
-        if (user == null) {
+        UserDTO userDTO = (UserDTO) request.getSession().getAttribute("user");
+        if (userDTO == null) {
             throw new RuntimeException("未登录");
         }
-        return user.getId();
+        return userDTO.getId();
     }
     
     // POST /api/v1/orders - 创建订单
